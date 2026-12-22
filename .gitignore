@@ -1,0 +1,19 @@
+# Credenciais
+secrets.h
+.env
+*key*.txt
+
+# Material antigo, só local (contém chaves)
+_arquivo/
+
+# Compilação e sistema
+build/
+.DS_Store
+Thumbs.db
+
+# KiCad e FreeCAD, ficheiros locais
+*.kicad_prl
+*-backups/
+fp-info-cache
+*.FCBak
+*.FCStd1

@@ -1,0 +1,5 @@
+#pragma once
+
+// Copiar para secrets.h e preencher. O secrets.h e ignorado pelo git.
+#define SECRET_WIFI_SSID "nome-da-rede"
+#define SECRET_WIFI_PASSWORD "password-da-rede"
