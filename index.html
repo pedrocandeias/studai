@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>StudAI, assistente de estudo de bolso</title>
-<meta name="description" content="Um assistente de estudo de bolso que responde por voz, em português. Projeto aberto de Pedro Candeias, inspirado no Braun T3 de Dieter Rams.">
+<meta name="description" content="Um assistente de estudo de bolso que responde em português, por condução óssea. Projeto aberto de Pedro Candeias, inspirado no Braun T3 de Dieter Rams.">
 <meta property="og:title" content="StudAI">
-<meta property="og:description" content="Carrega no botão, faz a pergunta e ouve a resposta.">
+<meta property="og:description" content="Carrega no botão, faz a pergunta e encosta-o à cabeça para ouvir a resposta.">
 <meta property="og:image" content="docs/renders/hero.jpg">
 <style>
 :root{--amarelo:#f3c413;--sombra:#d3a500;--porcelana:#eef0ef;--grafite:#22282b;--petroleo:#1d4350;--cinza:#566065;--linha:#c9cfce}
@@ -87,12 +87,12 @@ footer :focus-visible{outline-color:var(--amarelo)}
  <div class="abertura-grelha">
   <div>
    <h1>StudAI</h1>
-   <p class="lema">Um assistente de estudo de bolso. Fazes a pergunta em voz alta, ele responde em português.</p>
+   <p class="lema">Um assistente de estudo de bolso. Fazes a pergunta em voz alta e ouves a resposta através dos ossos da cabeça.</p>
    <ol class="passos" id="passos" aria-label="O que acontece quando carregas no botão">
     <li>Grava a tua pergunta durante 5 segundos</li>
     <li>Transforma a voz em texto</li>
     <li>Pede a resposta à inteligência artificial</li>
-    <li>Lê a resposta em voz alta</li>
+    <li>Transmite-te a resposta por vibração, no osso occipital</li>
    </ol>
    <p id="estado" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
   </div>
@@ -117,12 +117,25 @@ footer :focus-visible{outline-color:var(--amarelo)}
   <div class="texto">
    <h2>Uma grelha, um disco e mais nada</h2>
    <p>Em 1958, Dieter Rams desenhou o T3, um rádio de bolso para a Braun: uma caixa lisa, uma grelha de furos e um disco. O StudAI parte dessa ideia para um objeto que também vive da voz.</p>
+   <p>Mas não tem altifalante. Um motor de condução óssea, no fundo da caixa, faz vibrar o osso occipital, na parte de trás da cabeça. O som chega ao ouvido interno pelo osso.</p>
    <dl class="partes">
-    <dt>Grelha</dt><dd>deixa passar o som e a luz</dd>
+    <dt>Grelha</dt><dd>deixa entrar a tua voz e sair a luz do LED</dd>
     <dt>Disco</dt><dd>carrega-se para falar</dd>
     <dt>Ranhura</dt><dd>fica sobre a câmara do módulo</dd>
     <dt>Amarelo</dt><dd>em vez do branco do rádio</dd>
    </dl>
+  </div>
+ </div>
+</section>
+
+<section class="faixa">
+ <div class="origem">
+  <img src="docs/fotos/em-uso/em-uso-2.jpg" width="1600" height="900" alt="StudAI encostado à cabeça, visto de lado" loading="lazy">
+ <div class="texto">
+   <h2>Uma dúvida, sem interromper a aula</h2>
+   <p>O StudAI foi pensado para estudantes do ensino superior. Só tu ouves a resposta, e os teus ouvidos ficam livres para o que se passa à volta.</p>
+   <p>Nasceu no Mestrado em Design e Desenvolvimento de Produto do IPCA, com inquéritos, entrevistas e protótipos sucessivos. Nos testes de usabilidade, com poucos participantes, a média SUS ficou acima de 70 em 100.</p>
+   <p>Os testes mostraram também o que falta melhorar: um objeto mais pequeno e um sinal claro do lado que se encosta à cabeça.</p>
   </div>
  </div>
 </section>
@@ -134,25 +147,26 @@ footer :focus-visible{outline-color:var(--amarelo)}
    <p>A placa assenta no suporte, o suporte encaixa na caixa por cliques. Não leva parafusos.</p>
    <ul class="lista">
     <li><b>XIAO ESP32S3 Sense</b>microcontrolador com WiFi, microfone e cartão SD</li>
-    <li><b>MAX98357A</b>amplificador para o altifalante</li>
+    <li><b>MAX98357A</b>amplificador do motor</li>
+    <li><b>Motor de condução óssea</b>transforma a resposta em vibração</li>
+    <li><b>Bateria LiPo de 250 mAh</b>recarrega-se pela ficha USB-C</li>
     <li><b>Botão e LED</b>para falar e para saber o que ele está a fazer</li>
    </ul>
   </div>
-  <img src="docs/renders/explodida.jpg" width="1500" height="1800" alt="Vista explodida: botão, caixa, tampa USB, placa de circuito e suporte" loading="lazy">
+  <img src="docs/renders/explodida.jpg" width="1500" height="1800" alt="Vista explodida: botão, caixa, tampa USB, placa de circuito, suporte, bateria e motor de condução óssea" loading="lazy">
  </div>
 </section>
 
 <section class="circuito faixa">
  <div>
   <h2>O circuito</h2>
-  <p class="texto">Sete sinais ligam os dois módulos, o botão e o LED. O <a href="docs/circuito/esquema.pdf">esquema completo</a> está em PDF.</p>
-  <figure><a href="docs/circuito/ligacoes.png"><img src="docs/circuito/ligacoes.svg" width="1800" height="1240" alt="Diagrama de ligações: D4 a BCLK, D5 a LRC, D7 a DIN, D0 ao botão e D3 ao LED com resistência de 47 ohm" loading="lazy"></a></figure>
+  <p class="texto">A bateria alimenta o módulo e o amplificador, e carrega-se por USB. O <a href="docs/circuito/esquema.pdf">esquema completo</a> está em PDF.</p>
+  <figure><a href="docs/circuito/ligacoes.png"><img src="docs/circuito/ligacoes.svg" width="1800" height="1570" alt="Diagrama de ligações: D4 a BCLK, D5 a LRC, D7 a DIN, D0 ao botão, D3 ao LED com resistência de 47 ohm, e bateria ligada aos contactos BAT e ao amplificador por um díodo" loading="lazy"></a></figure>
   <div class="placa">
-   <img src="docs/renders/pcb.jpg" width="1920" height="1280" alt="Render da placa de circuito com os dois módulos, botão, LED, resistência e condensador" loading="lazy">
+   <img src="docs/renders/pcb.jpg" width="1920" height="1280" alt="Render da placa de circuito com os dois módulos, botão, LED, díodos e fichas da bateria e do motor" loading="lazy">
    <div class="texto">
     <h3>Placa à medida da caixa</h3>
     <p>61 × 45,5 mm, duas camadas, só com componentes de furo. O projeto está em KiCad.</p>
-    <p>Esta versão ainda não foi fabricada. O protótipo das fotografias usa placa perfurada.</p>
    </div>
   </div>
  </div>
@@ -161,7 +175,7 @@ footer :focus-visible{outline-color:var(--amarelo)}
 <div class="fotos">
  <img src="docs/fotos/prototipos.jpg" width="1600" height="900" alt="Protótipos impressos em amarelo, vermelho e branco" loading="lazy">
  <img src="docs/fotos/fita.jpg" width="899" height="1600" alt="StudAI pendurado numa fita de pescoço amarela" loading="lazy">
- <img src="docs/fotos/em-uso/em-uso-1.jpg" width="900" height="1600" alt="StudAI encostado ao ouvido, com o polegar no botão" loading="lazy">
+ <img src="docs/fotos/em-uso/em-uso-1.jpg" width="900" height="1600" alt="StudAI encostado à cabeça, com o polegar no botão" loading="lazy">
  <img src="docs/fotos/circuito-montado.jpg" width="1600" height="1185" alt="Circuito do protótipo soldado em placa perfurada" loading="lazy">
 </div>
 

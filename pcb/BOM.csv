@@ -1,16 +1,18 @@
 Grupo,Ref,Qtd,Componente,Especificação,Footprint,Notas
-PCB,U1,1,Seeed Studio XIAO ESP32S3 Sense,"Com câmara, antena e pinos de 2,54 mm",studai:XIAO_ESP32S3_Sense,Soldar diretamente com os pinos; sem suporte fêmea
+PCB,U1,1,Seeed Studio XIAO ESP32S3 Sense,"Com câmara OV2640 (1600 × 1200), microfone digital, antena e pinos de 2,54 mm",studai:XIAO_ESP32S3_Sense,Soldar diretamente com os pinos; sem suporte fêmea
 PCB,U2,1,Módulo amplificador MAX98357A,"I2S, classe D, mono; pinos de 2,54 mm",studai:MAX98357A_Breakout,Medidas do módulo Adafruit 3006; confirmar se for um clone
 PCB,SW1,1,Botão de pressão tátil,"12 × 12 mm, altura total de cerca de 5 mm",studai:SW_PUSH_12x12mm_H5mm,A altura depende da haste da peça botao.stl
 PCB,D1,1,LED branco,3 mm,LED_THT:LED_D3.0mm,Fica por baixo de um furo da grelha
 PCB,R1,1,Resistência,"47 Ω, 1/4 W",Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Série do LED
 PCB,C1,1,Condensador eletrolítico,"100 µF, 10 V ou mais; Ø6,3 mm, passo 2,5 mm, altura até 12 mm",Capacitor_THT:CP_Radial_D6.3mm_P2.50mm,Desacoplamento do amplificador
-PCB,J1,1,Conector JST PH de 2 vias,"B2B-PH-K, vertical, passo 2 mm",Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical,Dispensável se o altifalante ligar ao borne do módulo
+PCB,"D2, D3",2,Díodo Schottky 1N5817,DO-41,Diode_THT:D_DO-41_SOD81_P7.62mm_Horizontal,Escolhem a alimentação do amplificador: USB ou bateria
+PCB,"J1, J2",2,Conector JST PH de 2 vias,"B2B-PH-K, vertical, passo 2 mm",Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical,J1: motor de condução óssea. J2: bateria
 PCB,,1,Placa de circuito impresso,"61 × 45,5 × 1,6 mm, 2 camadas",,pcb/fabrico/studai-gerbers.zip
-Eletrónica,,1,Altifalante,"4 a 8 Ω, até 3 W",,Com ficha JST PH de 2 vias se usar J1
+Eletrónica,,1,Motor de condução óssea,"8 Ω, 1 W, cerca de 14 × 21,5 mm e até 8 mm de altura",,"Ficha JST PH de 2 vias; cabe entre os apoios do fundo do suporte. Exemplo: Adafruit 1674"
+Eletrónica,,1,"Bateria LiPo de 3,7 V","250 mAh, 20 × 30 × 5 mm",,"De preferência com circuito de proteção. Ficha JST PH de 2 vias; confirmar a polaridade marcada na placa"
 Eletrónica,,1,Cartão microSD,Formatado em FAT32,,Guarda as gravações; encaixa no módulo Sense
-Eletrónica,,1,Cabo USB-C,Dados e alimentação,,Programar e alimentar a 5 V
-Impressão 3D,,1,caixa.stl,"70,8 × 53 × 33,5 mm",,
+Eletrónica,,1,Cabo USB-C,Dados e alimentação,,Programar e carregar a bateria
+Impressão 3D,,1,caixa.stl,"70,8 × 53 × 33,5 mm",,PLA amarelo Prusament Pineapple Yellow
 Impressão 3D,,1,suporte-pcb.stl,"64,5 × 49 × 16,5 mm",,
 Impressão 3D,,1,botao.stl,"16,6 × 19,1 × 13 mm",,
 Impressão 3D,,1,tampa-usb.stl,"5,5 × 17,7 × 10 mm",,
