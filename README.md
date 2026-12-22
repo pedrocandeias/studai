@@ -41,6 +41,11 @@ O protótipo foi avaliado com a *System Usability Scale* (SUS) e entrevistas bre
 - **tamanho**: algumas pessoas acharam o objeto grande demais para agarrar bem;
 - **lado de escuta**: não é evidente que se encosta à cabeça o lado oposto aos furos. Falta um sinal que o indique.
 
+O processo completo está no [relatório final](docs/relatorio/relatorio_final_studai_v10.pdf) (PDF, 30 páginas, janeiro de 2025). Duas correções ao relatório:
+
+- o amplificador usado é o **MAX98357A**, e não o MAX98306 (página 17);
+- o motor encosta ao **osso occipital**, e não ao mastoide (página 16).
+
 ## Como funciona
 
 1. O botão inicia uma gravação de 5 segundos, guardada em WAV no cartão SD.
@@ -60,7 +65,7 @@ O LED acende durante a gravação e a resposta, e pisca durante o processamento 
 | `pcb/` | Projeto KiCad, [lista de componentes](pcb/BOM.csv) e [Gerbers](pcb/fabrico/studai-gerbers.zip) |
 | `modelos-3d/stl/` | Peças para imprimir |
 | `modelos-3d/cad/` | Modelo FreeCAD paramétrico e STEP |
-| `docs/` | Circuito, desenhos técnicos, renders e fotos |
+| `docs/` | Relatório, circuito, desenhos técnicos, renders e fotos |
 | `index.html` | Página do projeto, para o GitHub Pages |
 
 ## Circuito
@@ -130,3 +135,5 @@ As cotas estão no [desenho técnico](docs/desenhos/desenho-tecnico.pdf). O dese
 ## Autor e licença
 
 Criado por **Pedro Candeias**. Licença [Creative Commons Atribuição 4.0 Internacional](LICENSE) (CC BY 4.0): podes usar, alterar e partilhar, também para fins comerciais, desde que indiques o autor.
+
+A licença não abrange as imagens de terceiros incluídas no relatório (fotografias de outros produtos e pessoas, o rádio Braun T3 e o diagrama do Design Council) nem o logótipo do IPCA, que pertencem aos respetivos titulares.
