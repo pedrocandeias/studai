@@ -22,6 +22,10 @@ O amarelo substitui o branco do original. O StudAI é um projeto independente, s
 | ![De frente](docs/fotos/frente.jpg) | ![LED aceso](docs/fotos/led-aceso.jpg) |
 | ![Protótipos](docs/fotos/prototipos.jpg) | ![Circuito montado em placa perfurada](docs/fotos/circuito-montado.jpg) |
 
+![StudAI encostado ao ouvido](docs/fotos/em-uso/em-uso-2.jpg)
+
+Mais fotos em [`docs/fotos/em-uso/`](docs/fotos/em-uso).
+
 ## Como funciona
 
 1. O botão inicia uma gravação de 5 segundos, guardada em WAV no cartão SD.

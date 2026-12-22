@@ -60,7 +60,7 @@ h1{font-size:clamp(4rem,12vw,10rem);line-height:.86;letter-spacing:-.06em;font-w
 .circuito figure{margin-top:2.5rem}
 .placa{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(2rem,5vw,4.5rem);align-items:center;margin-top:clamp(3rem,7vw,6rem)}
 .placa h3{font-size:1.5rem;letter-spacing:-.01em;margin-bottom:.8rem}
-.fotos{display:grid;grid-template-columns:2fr 1fr 2fr;gap:.75rem;max-width:none!important}
+.fotos{display:grid;grid-template-columns:2fr 1fr 1fr 2fr;gap:.75rem;max-width:none!important}
 .fotos img{width:100%;height:clamp(13rem,34vw,30rem);object-fit:cover}
 
 .construir ol{padding:0;list-style:none;counter-reset:p;display:grid;grid-template-columns:repeat(2,1fr);gap:2.5rem clamp(2rem,6vw,6rem);margin-top:3rem}
@@ -76,7 +76,7 @@ footer :focus-visible{outline-color:var(--amarelo)}
 @media(max-width:800px){
  .abertura-grelha,.origem,.interior-grelha,.placa,.construir ol{grid-template-columns:minmax(0,1fr)}
  .face{width:min(76vw,19rem)}
- .fotos{grid-template-columns:1fr 1fr}.fotos img:first-child{grid-column:1/-1}
+ .fotos{grid-template-columns:1fr 1fr}.fotos img:is(:first-child,:last-child){grid-column:1/-1}
  .circuito figure{overflow-x:auto}.circuito figure img{min-width:44rem;max-width:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -161,6 +161,7 @@ footer :focus-visible{outline-color:var(--amarelo)}
 <div class="fotos">
  <img src="docs/fotos/prototipos.jpg" width="1600" height="900" alt="Protótipos impressos em amarelo, vermelho e branco" loading="lazy">
  <img src="docs/fotos/fita.jpg" width="899" height="1600" alt="StudAI pendurado numa fita de pescoço amarela" loading="lazy">
+ <img src="docs/fotos/em-uso/em-uso-1.jpg" width="900" height="1600" alt="StudAI encostado ao ouvido, com o polegar no botão" loading="lazy">
  <img src="docs/fotos/circuito-montado.jpg" width="1600" height="1185" alt="Circuito do protótipo soldado em placa perfurada" loading="lazy">
 </div>
 
