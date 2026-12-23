@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StudAI, a pocket study assistant</title>
+<meta name="description" content="A pocket study assistant that answers in Portuguese, through bone conduction. An open project by Pedro Candeias, inspired by the Braun T3 by Dieter Rams.">
+<link rel="canonical" href="https://pedrocandeias.github.io/studai/en.html">
+<link rel="alternate" hreflang="pt-PT" href="https://pedrocandeias.github.io/studai/">
+<link rel="alternate" hreflang="en" href="https://pedrocandeias.github.io/studai/en.html">
+<link rel="alternate" hreflang="x-default" href="https://pedrocandeias.github.io/studai/">
+<meta property="og:url" content="https://pedrocandeias.github.io/studai/en.html">
+<meta property="og:title" content="StudAI">
+<meta property="og:description" content="Press the button, ask your question and hold it against your head to hear the answer.">
+<meta property="og:image" content="https://pedrocandeias.github.io/studai/docs/renders/hero.jpg">
+<style>
+:root{--amarelo:#f3c413;--sombra:#d3a500;--porcelana:#eef0ef;--grafite:#22282b;--petroleo:#1d4350;--cinza:#566065;--linha:#c9cfce}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--porcelana);color:var(--grafite);font:400 1.0625rem/1.55 "Akzidenz-Grotesk","Helvetica Neue",Helvetica,"Nimbus Sans",Arial,sans-serif}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:3px}
+:focus-visible{outline:3px solid var(--petroleo);outline-offset:4px}
+h1,h2,h3,p,ol,dl,figure{margin:0}
+h2{font-size:clamp(1.9rem,4vw,3.1rem);line-height:1.08;letter-spacing:-.025em;font-weight:700;max-width:18ch}
+h3{font-size:1.0625rem;font-weight:700}
+.faixa{padding:clamp(4rem,9vw,8rem) clamp(1.25rem,6vw,6rem)}
+.faixa>*{max-width:76rem;margin-inline:auto}
+.texto{max-width:60ch}
+.texto p+p{margin-top:1em}
+
+.abertura{background:var(--amarelo);min-height:100svh;display:grid;grid-template-rows:auto 1fr;gap:1.5rem;align-items:center;padding:clamp(1.5rem,4vw,3.5rem) clamp(1.25rem,6vw,6rem)}
+.todos-projetos{display:inline-flex;align-items:center;gap:.5em;font-size:1rem;line-height:1;font-weight:600;text-decoration:none;padding:.7em 1.1em;color:var(--grafite);border:2px solid var(--grafite);border-radius:.3rem}
+.todos-projetos:hover{background:var(--grafite);color:var(--amarelo)}
+.topo{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem}
+.idiomas{display:flex;border:2px solid var(--grafite);border-radius:.3rem}
+.idiomas a{padding:.7em .9em;font-weight:600;line-height:1;text-decoration:none}
+.idiomas a:hover{text-decoration:underline;text-decoration-thickness:2px}
+.idiomas a[aria-current]{background:var(--grafite);color:var(--amarelo)}
+.abertura-grelha{width:100%;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(2rem,6vw,6rem);align-items:center}
+h1{font-size:clamp(4rem,12vw,10rem);line-height:.86;letter-spacing:-.06em;font-weight:700;margin-left:-.05em}
+.lema{font-size:clamp(1.25rem,2.1vw,1.7rem);line-height:1.3;margin-top:1.8rem;max-width:25ch}
+.passos{list-style:none;padding:0;margin-top:2.6rem;max-width:30rem}
+.passos li{padding:.55rem 0 .55rem 1.6rem;position:relative}
+.passos li::before{content:"";position:absolute;left:0;top:1.02rem;width:.72rem;height:.72rem;border-radius:50%;border:1.5px solid var(--grafite)}
+.passos li.ativo{font-weight:700}
+.passos li.ativo::before{background:var(--grafite)}
+.face{position:relative;width:min(100%,25rem,60svh);aspect-ratio:53/70.75;justify-self:center;container-type:inline-size}
+.face svg{width:100%;height:100%;display:block;overflow:visible}
+.led{fill:#2b2410;transition:fill .15s}
+.halo{opacity:0;transition:opacity .15s}
+.a-ligar .led{fill:#fff}.a-ligar .halo{opacity:1}
+.falar{position:absolute;left:34.34%;top:64.95%;width:31.32%;aspect-ratio:1;border-radius:50%;border:max(1.5px,.5cqw) solid #9b7900;background:var(--amarelo);color:var(--grafite);font-family:inherit;font-weight:700;font-size:clamp(.9rem,5cqw,1.25rem);line-height:1;cursor:pointer;transition:transform .12s,background .12s}
+.falar:hover{background:#f7cf35}
+.falar:active,.falar[aria-disabled=true]{transform:scale(.965);background:var(--sombra)}
+
+.origem{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+.origem h2{margin-bottom:1.5rem}
+.partes{margin-top:2rem;display:grid;grid-template-columns:auto 1fr;gap:.6rem 1.5rem}
+.partes dt{font-weight:700}.partes dd{margin:0}
+
+.interior{background:var(--petroleo);color:#f2f5f4}
+.interior :focus-visible{outline-color:var(--amarelo)}
+.interior-grelha{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+.interior h2{margin-bottom:1.5rem}
+.lista{list-style:none;padding:0;margin:2rem 0 0}
+.lista li{padding:.8rem 0;border-top:1px solid #ffffff38}
+.lista b{display:block}
+
+.circuito h2,.construir h2{margin-bottom:1.2rem}
+.circuito figure{margin-top:2.5rem}
+.placa{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(2rem,5vw,4.5rem);align-items:center;margin-top:clamp(3rem,7vw,6rem)}
+.placa h3{font-size:1.5rem;letter-spacing:-.01em;margin-bottom:.8rem}
+.fotos{display:grid;grid-template-columns:2fr 1fr 1fr 2fr;gap:.75rem;max-width:none!important}
+.fotos img{width:100%;height:clamp(13rem,34vw,30rem);object-fit:cover}
+
+.construir ol{padding:0;list-style:none;counter-reset:p;display:grid;grid-template-columns:repeat(2,1fr);gap:2.5rem clamp(2rem,6vw,6rem);margin-top:3rem}
+.construir li{counter-increment:p;display:grid;grid-template-columns:3.2rem 1fr}
+.construir li::before{content:counter(p);font-size:2.6rem;line-height:.9;font-weight:700;letter-spacing:-.04em}
+.construir li p{margin-top:.3rem}
+.construir .links{margin-top:.7rem;display:flex;flex-wrap:wrap;gap:.3rem 1.3rem}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+footer{background:var(--grafite);color:#e9eceb;padding:3rem clamp(1.25rem,6vw,6rem)}
+footer>div{max-width:76rem;margin:auto;display:flex;flex-wrap:wrap;gap:1rem 4rem;justify-content:space-between}
+footer p{max-width:52ch}
+footer :focus-visible{outline-color:var(--amarelo)}
+@media(max-width:800px){
+ .abertura-grelha,.origem,.interior-grelha,.placa,.construir ol{grid-template-columns:minmax(0,1fr)}
+ .face{width:min(76vw,19rem)}
+ .fotos{grid-template-columns:1fr 1fr}.fotos img:is(:first-child,:last-child){grid-column:1/-1}
+ .circuito figure{overflow-x:auto}.circuito figure img{min-width:44rem;max-width:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="abertura">
+ <nav class="topo"><a class="todos-projetos" href="https://pedrocandeias.github.io/"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3 2 8l5 5M2 8h12"/></svg>All projects</a><div class="idiomas" role="group" aria-label="Language"><a href="./" lang="pt-PT" hreflang="pt-PT" aria-label="Português">PT</a><a href="en.html" lang="en-GB" hreflang="en-GB" aria-label="English" aria-current="page">EN</a></div></nav>
+ <div class="abertura-grelha">
+  <div>
+   <h1>StudAI</h1>
+   <p class="lema">A pocket study assistant. You ask a question out loud and hear the answer through the bones of your head.</p>
+   <ol class="passos" id="passos" aria-label="What happens when you press the button">
+    <li>Records your question for 5 seconds</li>
+    <li>Turns speech into text</li>
+    <li>Asks the artificial intelligence for an answer</li>
+    <li>Sends you the answer as vibration, through the occipital bone</li>
+   </ol>
+   <p id="estado" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
+  </div>
+  <div class="face" id="face">
+   <svg viewBox="0 0 53 70.75" aria-hidden="true">
+    <defs><radialGradient id="g"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+    <rect width="53" height="70.75" rx="1.5" fill="#f6ca22" stroke="#b58e00" stroke-width=".25"/>
+    <g id="furos" fill="#2b2410"></g>
+    <rect x="24.5" y="4.25" width="4" height="11.5" rx="2" fill="#2b2410"/><path d="M24.5 13v.75a2 2 0 0 0 4 0V13z" fill="#b3202a"/>
+    <rect x="24.5" y="19.25" width="4" height="19" rx="2" fill="#dcae09"/>
+    <circle class="halo" cx="39.83" cy="13.75" r="13" fill="url(#g)"/>
+   </svg>
+   <button class="falar" id="falar" type="button">Talk</button>
+  </div>
+ </div>
+</header>
+
+<main>
+<section class="faixa">
+ <div class="origem">
+  <img src="docs/fotos/de-pe.jpg" width="1600" height="900" alt="Yellow StudAI standing on a table, with the grid of holes at the top and the round button below" loading="lazy">
+  <div class="texto">
+   <h2>A grille, a disc and nothing else</h2>
+   <p>In 1958, Dieter Rams designed the T3, a pocket radio for Braun: a plain case, a grille of holes and a disc. StudAI takes that idea as the starting point for another object built around the voice.</p>
+   <p>But it has no loudspeaker. A bone conduction motor at the bottom of the case vibrates the occipital bone, at the back of the head. The sound reaches the inner ear through the bone.</p>
+   <dl class="partes">
+    <dt>Grille</dt><dd>lets your voice in and the LED light out</dd>
+    <dt>Disc</dt><dd>press it to talk</dd>
+    <dt>Slot</dt><dd>sits over the module’s camera</dd>
+    <dt>Yellow</dt><dd>instead of the radio’s white</dd>
+   </dl>
+  </div>
+ </div>
+</section>
+
+<section class="faixa">
+ <div class="origem">
+  <img src="docs/fotos/em-uso/em-uso-2.jpg" width="1600" height="900" alt="StudAI held against the head, seen from the side" loading="lazy">
+ <div class="texto">
+   <h2>Ask a question without interrupting the class</h2>
+   <p>StudAI was designed for university students. Only you hear the answer, and your ears stay free for what is happening around you.</p>
+   <p>It began in the Master’s in Product Design and Development at IPCA, in Portugal, with surveys, interviews and successive prototypes. In usability tests with a small number of participants, the average SUS score was above 70 out of 100.</p>
+   <p>The tests also showed what still needs work: a smaller object and a clear sign of which side goes against the head. The process is documented in the <a href="docs/relatorio/relatorio_final_studai_v10.pdf" hreflang="pt-PT">final report</a> (PDF, in Portuguese).</p>
+  </div>
+ </div>
+</section>
+
+<section class="interior faixa">
+ <div class="interior-grelha">
+  <div class="texto">
+   <h2>Four printed parts and one board</h2>
+   <p>The board rests on the holder, and the holder clicks into the case. No screws needed.</p>
+   <ul class="lista">
+    <li><b>XIAO ESP32S3 Sense</b>microcontroller with WiFi, microphone and SD card</li>
+    <li><b>MAX98357A</b>amplifier for the motor</li>
+    <li><b>Bone conduction motor</b>turns the answer into vibration</li>
+    <li><b>250 mAh LiPo battery</b>recharges through the USB-C port</li>
+    <li><b>Button and LED</b>to talk, and to know what it is doing</li>
+   </ul>
+  </div>
+  <img src="docs/renders/explodida.jpg" width="1500" height="1800" alt="Exploded view: button, case, USB cover, circuit board, holder, battery and bone conduction motor" loading="lazy">
+ </div>
+</section>
+
+<section class="circuito faixa">
+ <div>
+  <h2>The circuit</h2>
+  <p class="texto">The battery powers the module and the amplifier, and charges over USB. The <a href="docs/circuito/esquema.pdf" hreflang="pt-PT">full schematic</a> is available as a PDF, with notes in Portuguese.</p>
+  <figure><a href="docs/circuito/wiring.svg"><img src="docs/circuito/wiring.svg" width="1800" height="1570" alt="Wiring diagram: D4 to BCLK, D5 to LRC, D7 to DIN, D0 to the button, D3 to the LED through a 47 ohm resistor, and the battery connected to the BAT contacts and to the amplifier through a diode" loading="lazy"></a></figure>
+  <div class="placa">
+   <img src="docs/renders/pcb.jpg" width="1920" height="1280" alt="Render of the circuit board with the two modules, button, LED, diodes and connectors for the battery and motor" loading="lazy">
+   <div class="texto">
+    <h3>A board made to fit the case</h3>
+    <p>61 × 45.5 mm, two layers, through-hole components only. Designed in KiCad.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<div class="fotos">
+ <img src="docs/fotos/prototipos.jpg" width="1600" height="900" alt="Prototypes printed in yellow, red and white" loading="lazy">
+ <img src="docs/fotos/fita.jpg" width="899" height="1600" alt="StudAI hanging from a yellow neck strap" loading="lazy">
+ <img src="docs/fotos/em-uso/em-uso-1.jpg" width="900" height="1600" alt="StudAI held against the head, with a thumb on the button" loading="lazy">
+ <img src="docs/fotos/circuito-montado.jpg" width="1600" height="1185" alt="Prototype circuit soldered on perfboard" loading="lazy">
+</div>
+
+<section class="construir faixa">
+ <div>
+  <h2>Build your own</h2>
+  <ol>
+   <li><div><h3>Gather the components</h3><p>The list has part references, values and assembly notes, in Portuguese.</p><p class="links"><a href="pcb/BOM.csv">Parts list</a></p></div></li>
+   <li><div><h3>Print the parts</h3><p>To change dimensions, use the FreeCAD model.</p><p class="links"><a href="modelos-3d/stl/caixa.stl">Case</a><a href="modelos-3d/stl/suporte-pcb.stl">Holder</a><a href="modelos-3d/stl/botao.stl">Button</a><a href="modelos-3d/stl/tampa-usb.stl">USB cover</a><a href="modelos-3d/cad/studai.FCStd">FreeCAD</a></p></div></li>
+   <li><div><h3>Assemble the circuit</h3><p>On perfboard, following the diagram, or on the KiCad board.</p><p class="links"><a href="pcb/fabrico/studai-gerbers.zip">Gerbers</a><a href="docs/circuito/esquema.pdf">Schematic</a><a href="docs/desenhos/desenho-tecnico.pdf">Technical drawing</a></p></div></li>
+   <li><div><h3>Upload the program</h3><p>You need Deepgram and OpenAI keys. Copy <code>secrets.example.h</code> to <code>secrets.h</code> and fill it in. As written, it listens and answers in Portuguese.</p><p class="links"><a href="firmware/studai/studai.ino">Program</a><a href="firmware/studai/secrets.example.h">Credentials template</a></p></div></li>
+  </ol>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div>
+  <p>Created by Pedro Candeias. You may use, adapt and share it, with credit to the author, under the <a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.en">CC BY 4.0</a> licence.</p>
+  <p>An independent project, not affiliated with Braun.</p>
+ </div>
+</footer>
+
+<script>
+const furos=document.getElementById('furos');
+for(const x of [6.5,13.17,19.83,33.17,39.83,46.5])for(const y of [6.25,13.75,21.25,28.75,36.25]){
+ const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+ c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',2);
+ if(x===39.83&&y===13.75)c.setAttribute('class','led');
+ furos.append(c);
+}
+const face=document.getElementById('face'),botao=document.getElementById('falar'),estado=document.getElementById('estado');
+const passos=[...document.querySelectorAll('#passos li')],calmo=matchMedia('(prefers-reduced-motion:reduce)');
+const espera=ms=>new Promise(r=>setTimeout(r,ms));
+const luz=v=>face.classList.toggle('a-ligar',v);
+let ocupado=false;
+botao.addEventListener('click',async()=>{
+ if(ocupado)return;
+ ocupado=true;botao.setAttribute('aria-disabled','true');
+ for(const [i,p] of passos.entries()){
+  p.classList.add('ativo');estado.textContent=p.textContent;
+  if(i===0||i===3||calmo.matches){luz(true);await espera(1900);}
+  else for(let k=0;k<3;k++){luz(false);await espera(270);luz(true);await espera(270);}
+  p.classList.remove('ativo');
+ }
+ luz(false);estado.textContent='';botao.removeAttribute('aria-disabled');ocupado=false;
+});
+</script>
+</body>
+</html>

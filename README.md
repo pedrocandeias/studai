@@ -4,6 +4,8 @@ Um assistente de estudo de bolso. Carrega-se no botão, faz-se uma pergunta em v
 
 ![StudAI](docs/renders/hero.jpg)
 
+Página do projeto: [português](https://pedrocandeias.github.io/studai/) e [inglês](https://pedrocandeias.github.io/studai/en.html)
+
 Foi pensado para estudantes do ensino superior: permite tirar uma dúvida na aula, na biblioteca ou num café sem pegar no telemóvel e sem incomodar quem está ao lado. Como não tapa os ouvidos, continua-se a ouvir o que se passa à volta.
 
 O nome vem de *Supportive Technology for User-Driven Development and AI Interaction*. O projeto nasceu no Mestrado em Design e Desenvolvimento de Produto do IPCA, em janeiro de 2025.
@@ -66,7 +68,8 @@ O LED acende durante a gravação e a resposta, e pisca durante o processamento 
 | `modelos-3d/stl/` | Peças para imprimir |
 | `modelos-3d/cad/` | Modelo FreeCAD paramétrico e STEP |
 | `docs/` | Relatório, circuito, desenhos técnicos, renders e fotos |
-| `index.html` | Página do projeto, para o GitHub Pages |
+| `index.html`, `en.html` | Página do projeto em português e inglês, para o GitHub Pages |
+| `pagina/` | Modelo e textos da página. Depois de os alterar, corre `python3 pagina/gerar.py` |
 
 ## Circuito
 
