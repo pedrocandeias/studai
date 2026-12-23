@@ -25,7 +25,9 @@ h3{font-size:1.0625rem;font-weight:700}
 .texto{max-width:60ch}
 .texto p+p{margin-top:1em}
 
-.abertura{background:var(--amarelo);min-height:100svh;display:grid;align-items:center;padding:clamp(1.5rem,4vw,3.5rem) clamp(1.25rem,6vw,6rem)}
+.abertura{background:var(--amarelo);min-height:100svh;display:grid;grid-template-rows:auto 1fr;gap:1.5rem;align-items:center;padding:clamp(1.5rem,4vw,3.5rem) clamp(1.25rem,6vw,6rem)}
+.todos-projetos{display:inline-flex;align-items:center;gap:.5em;font-size:1rem;line-height:1;font-weight:600;text-decoration:none;padding:.7em 1.1em;justify-self:start;color:var(--grafite);border:2px solid var(--grafite);border-radius:.3rem}
+.todos-projetos:hover{background:var(--grafite);color:var(--amarelo)}
 .abertura-grelha{width:100%;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(2rem,6vw,6rem);align-items:center}
 h1{font-size:clamp(4rem,12vw,10rem);line-height:.86;letter-spacing:-.06em;font-weight:700;margin-left:-.05em}
 .lema{font-size:clamp(1.25rem,2.1vw,1.7rem);line-height:1.3;margin-top:1.8rem;max-width:25ch}
@@ -84,6 +86,7 @@ footer :focus-visible{outline-color:var(--amarelo)}
 </head>
 <body>
 <header class="abertura">
+ <a class="todos-projetos" href="https://pedrocandeias.github.io/"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3 2 8l5 5M2 8h12"/></svg>Todos os projetos</a>
  <div class="abertura-grelha">
   <div>
    <h1>StudAI</h1>
